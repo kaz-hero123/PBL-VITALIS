@@ -1,0 +1,1080 @@
+/* ================================================================
+   app.css — Komponen kustom Vitalis (awalan vt-)
+   Semua warna memakai token CSS variable dari theme.css.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   1. Base: tipografi, judul, teks
+   ---------------------------------------------------------------- */
+
+/* Skala judul: 20/24/32/44/60px */
+h1, .h1 {
+  font-family: var(--vt-font-display);
+  font-size: clamp(2.25rem, 1.6rem + 3vw, 3.75rem); /* clamp(36px, …, 60px) */
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+  line-height: 1.1;
+}
+h2, .h2 {
+  font-family: var(--vt-font-display);
+  font-size: 2rem; /* 32px */
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+h3, .h3 {
+  font-family: var(--vt-font-display);
+  font-size: 1.5rem; /* 24px */
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+h4, .h4 {
+  font-family: var(--vt-font-display);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+}
+/* h5, h6 pakai font body */
+h5, .h5 { font-size: 1.0625rem; font-weight: 700; }
+h6, .h6 { font-size: 0.9375rem; font-weight: 700; }
+
+/* Teks sekunder */
+.vt-muted { color: var(--vt-muted); }
+
+/* Angka tabular */
+.vt-tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Panjang baris teks isi maksimal ~70 karakter */
+.vt-prose { max-width: 70ch; }
+
+/* ----------------------------------------------------------------
+   2. vt-logo — tanda kotak hijau + tulisan "Vitalis"
+   ---------------------------------------------------------------- */
+.vt-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  line-height: 1;
+}
+.vt-logo:hover { text-decoration: none; }
+
+/* Kotak hijau membulat dengan tanda plus */
+.vt-logo__mark {
+  width: 32px;
+  height: 32px;
+  background: var(--vt-primary);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.vt-logo__mark::after {
+  content: "+";
+  color: #fff;
+  font-family: var(--vt-font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-top: -1px;
+}
+
+.vt-logo__name {
+  font-family: var(--vt-font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--vt-ink);
+  letter-spacing: -0.02em;
+}
+
+/* Modifier kecil untuk navbar di HP */
+.vt-logo--sm .vt-logo__mark { width: 26px; height: 26px; }
+.vt-logo--sm .vt-logo__mark::after { font-size: 1.1rem; }
+.vt-logo--sm .vt-logo__name { font-size: 1rem; }
+
+/* ----------------------------------------------------------------
+   3. vt-navbar — wrapper navbar publik
+   ---------------------------------------------------------------- */
+.vt-navbar {
+  background: var(--vt-surface);
+  border-bottom: 1px solid var(--vt-line);
+}
+
+.vt-navbar .nav-link {
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 500;
+  color: var(--vt-muted);
+  padding: 0.5rem 0.75rem;
+  position: relative;
+}
+.vt-navbar .nav-link:hover,
+.vt-navbar .nav-link:focus-visible {
+  color: var(--vt-ink);
+}
+
+/* Tautan aktif dengan garis bawah tebal */
+.vt-navbar .nav-link[aria-current="page"] {
+  color: var(--vt-ink);
+  font-weight: 700;
+}
+.vt-navbar .nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 3px;
+  background: var(--vt-primary);
+  border-radius: 2px 2px 0 0;
+}
+
+/* ----------------------------------------------------------------
+   4. vt-footer — footer gelap
+   ---------------------------------------------------------------- */
+.vt-footer {
+  background: var(--vt-ink);
+  color: var(--vt-page);
+  padding-top: 48px;
+  padding-bottom: 32px;
+}
+.vt-footer a {
+  color: var(--vt-mint);
+  text-decoration: none;
+}
+.vt-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.vt-footer__brand {
+  font-family: var(--vt-font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.vt-footer__tagline {
+  font-size: 0.9375rem;
+  color: var(--vt-mint);
+  margin-bottom: 0;
+}
+.vt-footer__heading {
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 700;
+  color: var(--vt-footer-muted);
+  margin-bottom: 12px;
+}
+.vt-footer__disclaimer {
+  font-size: 0.8125rem;
+  color: var(--vt-footer-muted);
+  border-top: 1px solid rgba(213, 226, 220, 0.2);
+  padding-top: 20px;
+  margin-top: 32px;
+}
+
+/* ----------------------------------------------------------------
+   5. vt-chip-status — chip status janji (ikon + teks)
+   ---------------------------------------------------------------- */
+.vt-chip-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--vt-radius-chip);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.vt-chip-status--menunggu {
+  background: var(--vt-chip-menunggu-bg);
+  color: var(--vt-chip-menunggu-fg);
+}
+.vt-chip-status--terkonfirmasi {
+  background: var(--vt-chip-terkonfirmasi-bg);
+  color: var(--vt-chip-terkonfirmasi-fg);
+}
+.vt-chip-status--selesai {
+  background: var(--vt-chip-selesai-bg);
+  color: var(--vt-chip-selesai-fg);
+}
+.vt-chip-status--dibatalkan {
+  background: var(--vt-chip-dibatalkan-bg);
+  color: var(--vt-chip-dibatalkan-fg);
+}
+.vt-chip-status--netral {
+  background: var(--vt-chip-selesai-bg);
+  color: var(--vt-chip-selesai-fg);
+}
+
+/* ----------------------------------------------------------------
+   6. vt-avatar — lingkaran inisial dokter
+   ---------------------------------------------------------------- */
+.vt-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--vt-font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+  user-select: none;
+  line-height: 1;
+}
+.vt-avatar--1 { background: var(--vt-avatar-bg-1); color: var(--vt-avatar-fg-1); }
+.vt-avatar--2 { background: var(--vt-avatar-bg-2); color: var(--vt-avatar-fg-2); }
+.vt-avatar--3 { background: var(--vt-avatar-bg-3); color: var(--vt-avatar-fg-3); }
+.vt-avatar--4 { background: var(--vt-avatar-bg-4); color: var(--vt-avatar-fg-4); }
+.vt-avatar--5 { background: var(--vt-avatar-bg-5); color: var(--vt-avatar-fg-5); }
+
+.vt-avatar--lg { width: 52px; height: 52px; font-size: 1rem; }
+.vt-avatar--sm { width: 32px; height: 32px; font-size: 0.75rem; }
+
+/* ----------------------------------------------------------------
+   7. vt-slot — tombol pilihan jam (radio bergaya tombol)
+   ---------------------------------------------------------------- */
+.vt-slot { position: relative; }
+
+.vt-slot input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.vt-slot label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  height: 100%;
+  padding: 8px 12px;
+  border: 1.5px solid var(--vt-field-border);
+  border-radius: var(--vt-radius-ctrl);
+  background: var(--vt-surface);
+  color: var(--vt-ink);
+  cursor: pointer;
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+  line-height: 1.4;
+}
+.vt-slot label:hover {
+  border-color: var(--vt-primary);
+  color: var(--vt-primary-dark);
+}
+.vt-slot input[type="radio"]:checked + label {
+  background: var(--vt-ink);
+  color: #fff;
+  border-color: var(--vt-ink);
+}
+.vt-slot input[type="radio"]:disabled + label,
+.vt-slot input[type="radio"][aria-disabled="true"] + label {
+  background: var(--vt-chip-selesai-bg);
+  color: var(--vt-chip-selesai-fg); /* >= 6.5:1 di atas --vt-chip-selesai-bg */
+  border-color: var(--vt-line);
+  cursor: not-allowed;
+}
+.vt-slot input[type="radio"]:focus-visible + label {
+  outline: 3px solid var(--vt-ink);
+  outline-offset: 2px;
+}
+
+.vt-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 8px;
+}
+
+/* ----------------------------------------------------------------
+   8. vt-stepper — penanda langkah form
+   ---------------------------------------------------------------- */
+.vt-stepper {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+}
+
+.vt-stepper__item {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 0;
+  font-size: 0.875rem; /* 14px */
+  color: var(--vt-muted);
+}
+
+.vt-stepper__num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--vt-line);
+  background: var(--vt-surface);
+  display: grid;
+  place-items: center;
+  font-family: var(--vt-font-display);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  flex-shrink: 0;
+  margin-right: 8px;
+  transition: background 150ms, color 150ms, border-color 150ms;
+}
+
+.vt-stepper__label {
+  white-space: nowrap;
+}
+
+.vt-stepper__connector {
+  flex: 1;
+  min-width: 12px;
+  height: 2px;
+  background: var(--vt-line);
+  margin: 0 8px;
+}
+
+/* State: langkah aktif */
+.vt-stepper__item--active .vt-stepper__num {
+  background: var(--vt-primary);
+  color: #fff;
+  border-color: var(--vt-primary);
+}
+.vt-stepper__item--active {
+  color: var(--vt-ink);
+  font-weight: 700;
+}
+
+/* State: langkah selesai */
+.vt-stepper__item--done .vt-stepper__num {
+  background: var(--vt-mint);
+  color: var(--vt-primary-dark);
+  border-color: var(--vt-mint);
+}
+.vt-stepper__item--done {
+  color: var(--vt-muted);
+}
+
+/* Di HP, sembunyikan label langkah non-aktif agar langkah aktif tetap terbaca utuh */
+@media (max-width: 575.98px) {
+  .vt-stepper__item:not(.vt-stepper__item--active) .vt-stepper__label {
+    display: none;
+  }
+  .vt-stepper__item:not(.vt-stepper__item--active) .vt-stepper__num {
+    margin-right: 0;
+  }
+}
+
+/* ----------------------------------------------------------------
+   9. vt-ticket — Kartu Janji
+   ---------------------------------------------------------------- */
+.vt-ticket-wrap {
+  display: block;
+  filter: drop-shadow(0 4px 20px rgba(15, 43, 38, 0.14));
+  width: min(100%, 420px);
+}
+
+.vt-ticket {
+  background: transparent;
+  border-radius: var(--vt-radius-ticket);
+  overflow: hidden;
+}
+
+/* Bagian atas: latar kunyit + kode besar */
+.vt-ticket__head {
+  background: var(--vt-kunyit);
+  padding: 24px 28px 10px;
+}
+
+.vt-ticket__label {
+  font-size: 0.8125rem; /* 13px */
+  color: var(--vt-ink);
+  font-weight: 500;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* Kode janji tetap 1 baris di 320px–1280px */
+.vt-ticket__code {
+  font-family: var(--vt-font-display);
+  font-size: clamp(1.75rem, 5vw + 1rem, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+  color: var(--vt-ink);
+  line-height: 1.1;
+  white-space: nowrap;
+  margin: 0;
+}
+
+/* Pemisah tinggi 24px: setengah atas kunyit, setengah bawah putih,
+   dengan takik transparan di kiri & kanan lewat mask-image radial-gradient */
+.vt-ticket__tear {
+  position: relative;
+  height: 24px;
+  background: var(--vt-surface);
+  -webkit-mask-image:
+    radial-gradient(circle 12px at 0 50%, transparent 11.5px, #000 12px),
+    radial-gradient(circle 12px at 100% 50%, transparent 11.5px, #000 12px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 12px at 0 50%, transparent 11.5px, #000 12px),
+    radial-gradient(circle 12px at 100% 50%, transparent 11.5px, #000 12px);
+  mask-composite: intersect;
+}
+.vt-ticket__tear::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--vt-kunyit);
+}
+.vt-ticket__tearline {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  right: 20px;
+  height: 0;
+  border-top: 2px dashed var(--vt-field-border);
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+/* Bagian bawah: detail janji */
+.vt-ticket__body {
+  background: var(--vt-surface);
+  padding: 12px 28px 16px;
+}
+
+.vt-ticket__row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.9375rem; /* 15px */
+  align-items: flex-start;
+}
+.vt-ticket__row:last-child { margin-bottom: 0; }
+
+.vt-ticket__row-label {
+  color: var(--vt-muted);
+  min-width: 72px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.vt-ticket__row-val {
+  color: var(--vt-ink);
+  font-weight: 500;
+}
+
+/* Catatan kaki */
+.vt-ticket__footer {
+  background: var(--vt-surface);
+  border-top: 1px solid var(--vt-line);
+  padding: 12px 28px 14px;
+  font-size: 0.8125rem;
+  color: var(--vt-muted);
+}
+
+/* Area tombol cetak / lihat */
+.vt-ticket__actions {
+  background: var(--vt-surface);
+  display: flex;
+  gap: 12px;
+  padding: 0 28px 20px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 479.98px) {
+  .vt-ticket__head    { padding: 20px 20px 10px; }
+  .vt-ticket__body    { padding: 12px 20px 16px; }
+  .vt-ticket__footer  { padding: 12px 20px 14px; }
+  .vt-ticket__actions { padding: 0 20px 20px; }
+  .vt-ticket__tearline { left: 16px; right: 16px; }
+}
+
+/* ----------------------------------------------------------------
+   10. vt-empty — keadaan kosong rata kiri
+   ---------------------------------------------------------------- */
+.vt-empty {
+  text-align: left;
+  padding: 36px 24px;
+}
+
+.vt-empty__icon {
+  width: 48px;
+  height: 48px;
+  color: var(--vt-muted);
+  margin-bottom: 16px;
+  opacity: 0.75;
+}
+
+.vt-empty__title {
+  font-family: var(--vt-font-display);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  color: var(--vt-ink);
+  margin-bottom: 8px;
+}
+
+.vt-empty__desc {
+  color: var(--vt-muted);
+  margin-bottom: 20px;
+  max-width: 50ch;
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------------
+   11. Tabel — pembungkus anti-overflow & keseragaman sel
+   position: relative mencegah .visually-hidden di dalam <th> memicu
+   scrollWidth halaman melebar ke kanan pada layar sempit.
+   ---------------------------------------------------------------- */
+.table-responsive {
+  position: relative;
+}
+
+.table td,
+.table th {
+  font-size: 0.9375rem; /* 15px seragam di semua sel */
+  font-variant-numeric: tabular-nums;
+}
+
+.vt-col-nowrap {
+  white-space: nowrap;
+}
+
+/* Tabel responsif bertumpuk di HP (< 768px) agar bebas scroll samping */
+.vt-table-stack {
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .vt-table-stack > :not(caption) > * > * {
+    padding: 14px 16px;
+  }
+  .vt-table-stack > tbody > tr:last-child > td {
+    border-bottom-width: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .vt-table-stack thead {
+    display: none;
+  }
+  .vt-table-stack tbody,
+  .vt-table-stack tr,
+  .vt-table-stack td {
+    display: block;
+    width: 100%;
+  }
+  .vt-table-stack tr {
+    padding: 16px;
+    border-bottom: 1px solid var(--vt-line);
+  }
+  .vt-table-stack tr:last-child {
+    border-bottom: 0;
+  }
+  .vt-table-stack td {
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+  }
+  .vt-table-stack td:first-child {
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--vt-line);
+  }
+  .vt-table-stack td[data-label] {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 8px;
+    align-items: baseline;
+  }
+  .vt-table-stack td[data-label]::before {
+    content: attr(data-label);
+    color: var(--vt-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .vt-table-stack td.vt-col-nowrap {
+    white-space: normal;
+  }
+  .vt-table-stack td:last-child {
+    padding-top: 12px;
+  }
+  .vt-table-stack td:last-child .btn {
+    width: 100%;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ----------------------------------------------------------------
+   12. Toast (vt-toast-container, vt-toast, vt-toast--*, vt-toast__icon)
+   ---------------------------------------------------------------- */
+.vt-toast-container {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  padding: 16px;
+  z-index: 1100;
+  max-width: 100%;
+}
+
+.vt-toast {
+  min-width: 280px;
+  max-width: 380px;
+  background: var(--vt-surface);
+  border-left: 4px solid var(--vt-primary);
+}
+.vt-toast--info    { border-left-color: var(--vt-primary); }
+.vt-toast--success { border-left-color: var(--vt-primary-dark); }
+.vt-toast--error   { border-left-color: var(--vt-chip-dibatalkan-fg); }
+
+.vt-toast__icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.vt-toast--info    .vt-toast__icon { color: var(--vt-primary); }
+.vt-toast--success .vt-toast__icon { color: var(--vt-primary-dark); }
+.vt-toast--error   .vt-toast__icon { color: var(--vt-chip-dibatalkan-fg); }
+
+@media (max-width: 575.98px) {
+  .vt-toast-container {
+    left: 0;
+    right: 0;
+    padding: 12px;
+  }
+  .vt-toast-container .vt-toast {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+/* ----------------------------------------------------------------
+   13. Utilities tambahan
+   ---------------------------------------------------------------- */
+.vt-panel {
+  background: var(--vt-surface);
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius-panel);
+  padding: 24px;
+}
+
+.vt-divider {
+  border: none;
+  border-top: 1px solid var(--vt-line);
+  margin: 0;
+}
+
+/* ----------------------------------------------------------------
+   14. Gerak — hormati prefers-reduced-motion
+   ---------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ================================================================
+   15. Admin layout — shell admin (sidebar + bilah atas + ringkasan)
+   Sidebar kiri tetap di desktop (>= 992px), Offcanvas di HP (< 992px).
+   ================================================================ */
+
+.vt-admin-layout {
+  min-height: 100dvh;
+  background: var(--vt-page);
+  font-size: 0.9375rem; /* 15px lebih padat untuk ruang kerja petugas */
+  line-height: 1.5;
+}
+
+/* Sidebar berlatar terang (--vt-surface), lebar tetap dari token theme.css */
+.vt-admin-sidebar {
+  background: var(--vt-surface);
+  border-right: 1px solid var(--vt-line);
+  width: var(--vt-sidebar-w);
+  flex-shrink: 0;
+  flex-direction: column;
+}
+
+.vt-admin-sidebar--desktop {
+  /* Tampil/sembunyi diatur utilitas Bootstrap d-none d-lg-flex */
+}
+
+.vt-admin-sidebar__header {
+  border-bottom: 1px solid var(--vt-line);
+  min-height: var(--vt-topbar-h);
+}
+
+.vt-admin-sidebar__footer {
+  border-top: 1px solid var(--vt-line);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* Item navigasi sidebar: aktif = latar --vt-mint + teks tebal (tanpa garis samping) */
+.vt-admin-nav .nav-link {
+  color: var(--vt-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--vt-radius-ctrl);
+  margin: 2px 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  transition: background 120ms ease, color 120ms ease;
+}
+.vt-admin-nav .nav-link:hover {
+  color: var(--vt-primary-dark);
+  background: var(--vt-mint);
+}
+.vt-admin-nav .nav-link[aria-current="page"] {
+  background: var(--vt-mint);
+  color: var(--vt-primary-dark);
+  font-weight: 700;
+}
+
+/* Bilah atas admin (sticky di atas viewport saat konten digulir) */
+.vt-admin-topbar {
+  min-height: var(--vt-topbar-h);
+  background: var(--vt-surface);
+  border-bottom: 1px solid var(--vt-line);
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.vt-admin-topbar__title {
+  font-family: var(--vt-font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--vt-ink);
+  margin: 0;
+  flex-grow: 1;
+  line-height: 1.25;
+}
+
+.vt-admin-topbar__user {
+  font-size: 0.875rem;
+  color: var(--vt-muted);
+  white-space: nowrap;
+}
+
+.vt-admin-content {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 24px;
+}
+.vt-admin-content:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Baris ringkasan 4 angka dalam satu strip berpemisah tipis (bukan 4 kartu berikon) */
+.vt-stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius-panel);
+  background: var(--vt-surface);
+  overflow: hidden;
+}
+
+.vt-stat-row__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-right: 1px solid var(--vt-line);
+  text-decoration: none;
+  color: inherit;
+  padding: 14px 18px;
+  min-height: 44px;
+  transition: background 120ms ease;
+}
+.vt-stat-row__item:last-child {
+  border-right: 0;
+}
+.vt-stat-row__item:hover {
+  background: var(--vt-mint);
+}
+.vt-stat-row__item:focus-visible {
+  outline: 3px solid var(--vt-ink);
+  outline-offset: -3px;
+}
+
+.vt-stat-row__label {
+  font-size: 0.8125rem;
+  color: var(--vt-muted);
+  font-weight: 500;
+}
+
+.vt-stat-row__num {
+  font-family: var(--vt-font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--vt-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.vt-stat-row__note {
+  font-size: 0.75rem;
+  color: var(--vt-muted);
+  line-height: 1.35;
+}
+
+/* Grid 2x2 di layar < md dengan pemisah yang rata tanpa border menggantung */
+@media (max-width: 767.98px) {
+  .vt-stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vt-stat-row__item {
+    padding: 12px 14px;
+  }
+  .vt-stat-row__item:nth-child(2n) {
+    border-right: 0;
+  }
+  .vt-stat-row__item:nth-child(-n+2) {
+    border-bottom: 1px solid var(--vt-line);
+  }
+}
+
+/* Tombol di area admin: min-height 36px di desktop, 44px di HP tanpa class ekstra */
+.vt-admin-layout .btn {
+  min-height: 36px;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vt-admin-layout .btn-close {
+  min-height: 36px;
+  min-width: 36px;
+}
+
+/* Baris tabel admin sedikit lebih ringkas daripada situs publik */
+@media (min-width: 768px) {
+  .vt-admin-layout .vt-table-stack > :not(caption) > * > * {
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .vt-admin-layout .btn,
+  .vt-admin-layout .btn-close {
+    min-height: 44px;
+  }
+  .vt-admin-content {
+    padding: 16px;
+  }
+}
+
+/* Dua kolom di >= lg (992px); overflow-x: clip menjaga position: sticky bilah atas */
+@media (min-width: 992px) {
+  .vt-admin-layout {
+    display: flex;
+  }
+  .vt-admin-sidebar--desktop {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
+  }
+  .vt-admin-main {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
+  }
+}
+
+/* Pengumuman pembaca layar yang disembunyikan secara visual */
+.vt-announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ================================================================
+   16. vt-artikel — daftar artikel teks saja (informasi-kesehatan.html)
+   Menggunakan pembatas tipis, satu tombol judul (.stretched-link),
+   dan ringkasan dibatasi 2 baris agar mudah dipindai tanpa gambar.
+   ================================================================ */
+.vt-artikel {
+  overflow: hidden;
+}
+
+.vt-artikel__item {
+  border-bottom: 1px solid var(--vt-line);
+  transition: background 120ms ease;
+}
+.vt-artikel__item:last-child {
+  border-bottom: 0;
+}
+.vt-artikel__item:hover {
+  background: var(--vt-page);
+}
+
+.vt-artikel__btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--vt-ink);
+  font-family: var(--vt-font-display);
+  font-weight: 700;
+  font-size: inherit;
+  line-height: inherit;
+}
+.vt-artikel__btn:hover,
+.vt-artikel__btn:focus-visible {
+  color: var(--vt-primary-dark);
+  text-decoration: underline;
+}
+
+.vt-artikel__ringkasan {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 70ch;
+}
+
+/* ================================================================
+   17. vt-jadwal — daftar baris "Praktik hari ini" di Beranda
+   Menata jam, info dokter/poli/faskes, dan kuota/aksi tanpa overflow
+   di 360px maupun 1280px. Hanya memakai token theme.css (tanpa hex).
+   ================================================================ */
+.vt-jadwal {
+  display: flex;
+  flex-direction: column;
+}
+
+.vt-jadwal__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--vt-line);
+}
+.vt-jadwal__item:first-child {
+  padding-top: 0;
+}
+.vt-jadwal__item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.vt-jadwal__jam {
+  font-family: var(--vt-font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--vt-ink);
+  white-space: nowrap;
+}
+
+.vt-jadwal__info {
+  min-width: 0;
+}
+
+.vt-jadwal__aksi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.vt-jadwal__aksi .btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 575.98px) {
+  .vt-jadwal__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 0;
+  }
+  .vt-jadwal__item:first-child {
+    padding-top: 0;
+  }
+  .vt-jadwal__item:last-child {
+    padding-bottom: 0;
+  }
+  .vt-jadwal__aksi {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+/* ================================================================
+   18. vt-langkah — daftar 4 langkah bernomor di Beranda (Cara membuat janji)
+   Menggunakan urutan bernomor dan garis pemisah tipis (bukan deretan kartu).
+   ================================================================ */
+.vt-langkah {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.vt-langkah__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--vt-line);
+}
+.vt-langkah__item:first-child {
+  padding-top: 0;
+}
+.vt-langkah__item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.vt-langkah__nomor {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--vt-mint);
+  color: var(--vt-primary-dark);
+  font-family: var(--vt-font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}

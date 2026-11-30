@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan — Panel Petugas — Vitalis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+  <link rel="stylesheet" href="../../assets/css/print.css">
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/store.js"></script>
+  <script src="../../assets/js/ui.js"></script>
+  <script src="../../assets/js/admin/guard.js" data-root="../../"></script>
+</head>
+<body data-root="../../" data-page-title="Laporan" class="vt-print-report">
+  <div id="adm-shell" class="vt-admin-layout"></div>
+
+  <template id="lap-tpl">
+    <h2 class="h5 mb-3">Laporan janji kunjungan</h2>
+    <div class="vt-panel p-3 mb-3 vt-print-hide">
+      <div class="row g-2 align-items-end">
+        <div class="col-12 col-sm-6 col-md-3">
+          <label for="lap-dari" class="form-label mb-1">Tanggal dari</label>
+          <input type="date" id="lap-dari" class="form-control">
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+          <label for="lap-sampai" class="form-label mb-1">Tanggal sampai</label>
+          <input type="date" id="lap-sampai" class="form-control">
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+          <label for="lap-faskes" class="form-label mb-1">Faskes</label>
+          <select id="lap-faskes" class="form-select"></select>
+        </div>
+        <div class="col-12 col-sm-6 col-md-2">
+          <label for="lap-status" class="form-label mb-1">Status</label>
+          <select id="lap-status" class="form-select">
+            <option value="">Semua status</option>
+            <option value="menunggu">Menunggu</option>
+            <option value="terkonfirmasi">Terkonfirmasi</option>
+            <option value="selesai">Selesai</option>
+            <option value="dibatalkan">Dibatalkan</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-1 d-grid">
+          <button type="button" id="lap-cetak" class="btn btn-primary">Cetak</button>
+        </div>
+      </div>
+      <div id="lap-error" class="alert alert-danger py-2 px-3 small mt-3 mb-0" role="alert" hidden></div>
+    </div>
+    <p id="lap-ringkasan" class="vt-muted small mb-2 vt-tabular-nums" aria-live="polite"></p>
+    <div class="vt-panel p-0 overflow-hidden">
+      <div id="lap-empty" class="vt-empty" hidden>
+        <p class="vt-empty__title">Tidak ada janji yang sesuai filter</p>
+        <p class="vt-empty__desc">Ubah rentang tanggal, faskes, atau status untuk melihat data lainnya.</p>
+        <button type="button" id="lap-reset-filter" class="btn btn-primary vt-print-hide">Hapus filter</button>
+      </div>
+      <div id="lap-table-wrap" class="table-responsive">
+        <table class="table vt-table-stack align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">Kode</th>
+              <th scope="col">Pasien</th>
+              <th scope="col">Dokter</th>
+              <th scope="col">Faskes</th>
+              <th scope="col">Tanggal &amp; jam</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="lap-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="../../assets/js/admin/shell.js"></script>
+  <script src="../../assets/js/admin/laporan.js"></script>
+</body>
+</html>

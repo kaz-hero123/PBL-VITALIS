@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Info Kesehatan — Vitalis</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/print.css">
+</head>
+<body data-root="../">
+  <a class="visually-hidden-focusable d-block p-2 bg-white text-center" href="#main">Lewati ke konten</a>
+
+  <div id="vt-navbar"></div>
+
+  <main id="main" class="container-xl py-4 py-md-5">
+    <header class="mb-4">
+      <h1 class="mb-2">Informasi Kesehatan</h1>
+      <p class="vt-muted vt-prose mb-3">
+        Bacaan singkat seputar kesehatan umum, ibu dan anak, gizi, serta pencegahan penyakit.
+      </p>
+      <div class="alert alert-info mb-0" role="note">
+        <i class="bi bi-info-circle me-2" aria-hidden="true"></i>Konten contoh untuk tugas kuliah, bukan nasihat medis.
+      </div>
+    </header>
+
+    <!-- Panel filter kategori (chip radio Bootstrap) dan kolom cari -->
+    <section class="vt-panel mb-4" aria-label="Filter artikel kesehatan">
+      <form id="info-filter-form" class="row g-3 align-items-end" novalidate>
+        <div class="col-12 col-lg-8">
+          <p id="info-kategori-label" class="form-label mb-2">Kategori</p>
+          <div id="info-kategori" class="d-flex flex-wrap gap-2" role="radiogroup" aria-labelledby="info-kategori-label"></div>
+        </div>
+        <div class="col-12 col-lg-4">
+          <label for="info-cari" class="form-label">Cari artikel</label>
+          <input type="search" id="info-cari" name="q" class="form-control" style="min-height:44px"
+            placeholder="Judul atau ringkasan" autocomplete="off">
+        </div>
+      </form>
+    </section>
+
+    <!-- Ringkasan jumlah hasil (diumumkan pembaca layar saat jumlah berubah) -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <h2 id="info-hasil-judul" class="h4 mb-1" tabindex="-1">Bacaan kesehatan</h2>
+        <p id="info-jumlah" class="vt-muted small mb-0 vt-tabular-nums" aria-live="polite"></p>
+      </div>
+      <button type="button" id="info-reset-atas" class="btn btn-outline-primary btn-sm" hidden>
+        Hapus filter
+      </button>
+    </div>
+
+    <!-- Satu artikel unggulan memakai Bootstrap Card (tampil saat tanpa filter) -->
+    <section id="info-unggulan-wrap" class="mb-4" aria-labelledby="info-unggulan-judul">
+      <h3 id="info-unggulan-judul" class="h5 mb-3">Artikel unggulan</h3>
+      <div id="info-unggulan"></div>
+    </section>
+
+    <!-- Daftar artikel teks saja -->
+    <section id="info-daftar-wrap" aria-labelledby="info-daftar-judul">
+      <h3 id="info-daftar-judul" class="h5 mb-3">Daftar artikel</h3>
+      <div id="info-daftar" class="vt-panel p-0 vt-artikel"></div>
+    </section>
+
+    <!-- Keadaan kosong saat filter/pencarian tidak menemukan hasil -->
+    <section id="info-empty" class="vt-panel vt-empty" hidden aria-label="Hasil pencarian kosong">
+      <div class="vt-empty__icon">
+        <i class="bi bi-search" style="font-size:2.5rem" aria-hidden="true"></i>
+      </div>
+      <h3 class="vt-empty__title">Tidak ada artikel yang cocok</h3>
+      <p class="vt-empty__desc">
+        Coba pilih kategori Semua atau hapus kata kunci pencarian untuk melihat seluruh bacaan.
+      </p>
+      <button type="button" id="info-reset-btn" class="btn btn-primary btn-sm">
+        Hapus filter
+      </button>
+    </section>
+  </main>
+
+  <div id="vt-footer"></div>
+
+  <!-- MODAL: Baca isi lengkap artikel kesehatan -->
+  <div class="modal fade" id="info-modal" tabindex="-1" aria-labelledby="info-modal-judul" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content" style="border-radius:var(--vt-radius-panel)">
+        <div class="modal-header border-0 pb-0">
+          <h2 class="modal-title h4" id="info-modal-judul"></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup modal"></button>
+        </div>
+        <div id="info-modal-body" class="modal-body pt-2"></div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/pages/info.js"></script>
+</body>
+</html>

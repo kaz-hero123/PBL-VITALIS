@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jadwal — Panel Petugas — Vitalis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+  <link rel="stylesheet" href="../../assets/css/print.css">
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/store.js"></script>
+  <script src="../../assets/js/ui.js"></script>
+  <script src="../../assets/js/admin/guard.js" data-root="../../"></script>
+</head>
+<body data-root="../../" data-page-title="Jadwal">
+  <div id="adm-shell" class="vt-admin-layout"></div>
+
+  <!-- Modal tambah/ubah jadwal -->
+  <div class="modal fade" id="adm-modal-jadwal" tabindex="-1" aria-labelledby="jad-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="jad-form" novalidate>
+          <div class="modal-header border-0 pb-0">
+            <h2 class="modal-title h5" id="jad-modal-title">Tambah jadwal</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body pt-2">
+            <div id="jad-form-alert" class="alert alert-danger py-2 px-3 small" role="alert" hidden tabindex="-1"></div>
+            <div id="jad-lock-note" class="alert alert-info py-2 px-3 small" hidden></div>
+            <div class="mb-3">
+              <label for="jad-dokter" class="form-label">Dokter</label>
+              <select id="jad-dokter" class="form-select" data-field="dokterId" required></select>
+              <div class="invalid-feedback" data-error-for="dokterId"></div>
+            </div>
+            <div class="mb-3">
+              <label for="jad-faskes" class="form-label">Fasilitas kesehatan</label>
+              <select id="jad-faskes" class="form-select" data-field="faskesId" required></select>
+              <div class="form-text">Hanya menampilkan faskes yang menyediakan poli dokter terpilih.</div>
+              <div class="invalid-feedback" data-error-for="faskesId"></div>
+            </div>
+            <div class="mb-3">
+              <label for="jad-hari" class="form-label">Hari praktik</label>
+              <select id="jad-hari" class="form-select" data-field="hari" required>
+                <option value="">Pilih hari</option>
+                <option value="1">Senin</option>
+                <option value="2">Selasa</option>
+                <option value="3">Rabu</option>
+                <option value="4">Kamis</option>
+                <option value="5">Jumat</option>
+                <option value="6">Sabtu</option>
+              </select>
+              <div class="invalid-feedback" data-error-for="hari"></div>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label for="jad-mulai" class="form-label">Jam mulai</label>
+                <select id="jad-mulai" class="form-select" data-field="mulai" required></select>
+                <div class="invalid-feedback" data-error-for="mulai"></div>
+              </div>
+              <div class="col-6">
+                <label for="jad-selesai" class="form-label">Jam selesai</label>
+                <select id="jad-selesai" class="form-select" data-field="selesai" required></select>
+                <div class="invalid-feedback" data-error-for="selesai"></div>
+              </div>
+            </div>
+            <div class="mb-2">
+              <label for="jad-kuota" class="form-label">Kuota harian (1–100)</label>
+              <input type="number" id="jad-kuota" class="form-control vt-tabular-nums" data-field="kuota"
+                min="1" max="100" step="1" value="20" required>
+              <div class="invalid-feedback" data-error-for="kuota"></div>
+            </div>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary" id="jad-submit">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="../../assets/js/admin/shell.js"></script>
+  <script src="../../assets/js/admin/jadwal.js"></script>
+</body>
+</html>

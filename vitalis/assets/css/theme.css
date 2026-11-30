@@ -1,0 +1,338 @@
+/* ================================================================
+   theme.css — Token warna, tipografi, radius, dan override Bootstrap
+   Tidak ada selector komponen di file ini — semuanya di app.css.
+   ================================================================ */
+
+/* Font dimuat lewat <link> di <head> tiap halaman agar tidak memblokir render */
+
+:root {
+  /* ----------------------------------------------------------------
+     Warna dasar (kontras teks >= 4.5:1)
+     ---------------------------------------------------------------- */
+  --vt-ink:          #0F2B26;   /* teks utama, footer gelap */
+  --vt-muted:        #4A635C;   /* teks sekunder — 6.5:1 di putih */
+  --vt-footer-muted: #A9C4BA;   /* teks sekunder di atas footer gelap — 8.1:1 di --vt-ink */
+  --vt-page:         #F6F9F7;   /* latar halaman (abu kehijauan dingin) */
+  --vt-surface:      #FFFFFF;   /* panel, tabel, form, kartu */
+  --vt-mint:         #DDF3E8;   /* permukaan sorot lembut */
+  --vt-primary:      #0B7F5C;   /* tombol utama, tautan — 5.0:1 di putih */
+  --vt-primary-dark: #075C43;   /* hover/active — 6.9:1 di putih, teks di atas mint */
+  --vt-kunyit:       #FFC843;   /* aksen kode janji — teks di atasnya WAJIB --vt-ink (9.8:1) */
+  --vt-line:         #D5E2DC;   /* garis dekoratif / divider (bukan batas input) */
+  --vt-line-hover:   #C4D4CC;   /* hover tombol sekunder di atas palet hijau dingin */
+  --vt-line-active:  #B4C4BC;   /* active tombol sekunder */
+  --vt-field-border: #6B857B;   /* batas input/kontrol — 4.0:1, memenuhi 3:1 non-teks */
+  --vt-danger:       #9B2018;   /* tombol bahaya (kontras ~8:1 dengan putih) */
+  --vt-danger-dark:  #7F1A13;   /* hover/active tombol bahaya */
+
+  /* Ukuran tata letak admin */
+  --vt-sidebar-w:    220px;
+  --vt-topbar-h:     56px;
+
+  /* ----------------------------------------------------------------
+     Warna chip status janji
+     Semua pasangan ≥ 6.5:1. Wajib ikon + teks, tidak boleh warna saja.
+     ---------------------------------------------------------------- */
+  --vt-chip-menunggu-bg:       #FFEBC7;
+  --vt-chip-menunggu-fg:       #7A4300;
+  --vt-chip-terkonfirmasi-bg:  #DDF3E8;
+  --vt-chip-terkonfirmasi-fg:  #075C43;
+  --vt-chip-selesai-bg:        #E6ECEF;
+  --vt-chip-selesai-fg:        #3F4F57;
+  --vt-chip-dibatalkan-bg:     #FDE3E0;
+  --vt-chip-dibatalkan-fg:     #9B2018;
+
+  /* ----------------------------------------------------------------
+     Warna avatar dokter — 5 pasang deterministik
+     Pasangan 2 memakai biru muda, pasangan 5 memakai gelap/mint
+     agar tidak terbaca sebagai chip status Menunggu/Dibatalkan.
+     Kontras: 1=14:1, 2=7.7:1, 3=5.5:1, 4=13:1, 5=13:1
+     ---------------------------------------------------------------- */
+  --vt-avatar-bg-1: #DDF3E8; --vt-avatar-fg-1: #075C43;
+  --vt-avatar-bg-2: #E1ECF7; --vt-avatar-fg-2: #1D4A75;
+  --vt-avatar-bg-3: #E6ECEF; --vt-avatar-fg-3: #3F4F57;
+  --vt-avatar-bg-4: #D5E2DC; --vt-avatar-fg-4: #0F2B26;
+  --vt-avatar-bg-5: #0F2B26; --vt-avatar-fg-5: #DDF3E8;
+
+  /* ----------------------------------------------------------------
+     Tipografi
+     ---------------------------------------------------------------- */
+  --vt-font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --vt-font-body:    "Atkinson Hyperlegible Next", system-ui, sans-serif;
+
+  /* ----------------------------------------------------------------
+     Radius bertingkat sesuai peran elemen
+     ---------------------------------------------------------------- */
+  --vt-radius-ctrl:   10px;     /* input, tombol, vt-slot */
+  --vt-radius-panel:  18px;     /* panel, tabel wrapper */
+  --vt-radius-ticket: 24px;     /* vt-ticket (Kartu Janji) */
+  --vt-radius-chip:   9999px;   /* chip status / badge pil */
+
+  /* ----------------------------------------------------------------
+     Override Bootstrap 5.3 CSS variable
+     ---------------------------------------------------------------- */
+  --bs-body-bg:            var(--vt-page);
+  --bs-body-color:         var(--vt-ink);
+  --bs-primary:            #0B7F5C;
+  --bs-primary-rgb:        11, 127, 92;
+  --bs-link-color:         var(--vt-primary);
+  --bs-link-hover-color:   var(--vt-primary-dark);
+  --bs-border-color:       var(--vt-line);
+  --bs-body-font-family:   var(--vt-font-body);
+  --bs-body-font-size:     1.0625rem;      /* 17px */
+  --bs-body-line-height:   1.6;
+  --bs-border-radius:      var(--vt-radius-ctrl);
+  --bs-border-radius-lg:   var(--vt-radius-panel);
+  --bs-code-color:         var(--vt-primary-dark);
+  --bs-focus-ring-width:   0.2rem;
+  --bs-focus-ring-color:   rgba(15, 43, 38, 0.25);
+  --bs-focus-ring-box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+}
+
+/* ----------------------------------------------------------------
+   Tombol utama & outline — termasuk keadaan disabled agar warna
+   biru default Bootstrap tidak bocor
+   ---------------------------------------------------------------- */
+.btn-primary {
+  --bs-btn-bg:                    var(--vt-primary);
+  --bs-btn-border-color:          var(--vt-primary);
+  --bs-btn-hover-bg:              var(--vt-primary-dark);
+  --bs-btn-hover-border-color:    var(--vt-primary-dark);
+  --bs-btn-active-bg:             var(--vt-primary-dark);
+  --bs-btn-active-border-color:   var(--vt-primary-dark);
+  --bs-btn-color:                 #fff;
+  --bs-btn-hover-color:           #fff;
+  --bs-btn-active-color:          #fff;
+  --bs-btn-disabled-color:        var(--vt-chip-selesai-fg);
+  --bs-btn-disabled-bg:           var(--vt-chip-selesai-bg);
+  --bs-btn-disabled-border-color: var(--vt-line);
+  --bs-btn-disabled-opacity:      1;
+}
+
+.btn-outline-primary {
+  --bs-btn-color:                 var(--vt-primary);
+  --bs-btn-border-color:          var(--vt-primary);
+  --bs-btn-hover-bg:              var(--vt-primary);
+  --bs-btn-hover-border-color:    var(--vt-primary);
+  --bs-btn-hover-color:           #fff;
+  --bs-btn-active-bg:             var(--vt-primary-dark);
+  --bs-btn-active-border-color:   var(--vt-primary-dark);
+  --bs-btn-active-color:          #fff;
+  --bs-btn-disabled-color:        var(--vt-muted);
+  --bs-btn-disabled-bg:           transparent;
+  --bs-btn-disabled-border-color: var(--vt-line);
+  --bs-btn-disabled-opacity:      1;
+}
+
+/* ----------------------------------------------------------------
+   Tombol bahaya — memakai --vt-danger (#9B2018, hover #7F1A13)
+   agar kontras ~8:1 dengan teks putih dan selaras palet Vitalis.
+   ---------------------------------------------------------------- */
+.btn-danger {
+  --bs-btn-bg:                    var(--vt-danger);
+  --bs-btn-border-color:          var(--vt-danger);
+  --bs-btn-hover-bg:              var(--vt-danger-dark);
+  --bs-btn-hover-border-color:    var(--vt-danger-dark);
+  --bs-btn-active-bg:             var(--vt-danger-dark);
+  --bs-btn-active-border-color:   var(--vt-danger-dark);
+  --bs-btn-color:                 #fff;
+  --bs-btn-hover-color:           #fff;
+  --bs-btn-active-color:          #fff;
+  --bs-btn-disabled-color:        var(--vt-chip-selesai-fg);
+  --bs-btn-disabled-bg:           var(--vt-chip-selesai-bg);
+  --bs-btn-disabled-border-color: var(--vt-line);
+  --bs-btn-disabled-opacity:      1;
+}
+
+.btn-outline-danger {
+  --bs-btn-color:                 var(--vt-danger);
+  --bs-btn-border-color:          var(--vt-danger);
+  --bs-btn-hover-bg:              var(--vt-danger);
+  --bs-btn-hover-border-color:    var(--vt-danger);
+  --bs-btn-hover-color:           #fff;
+  --bs-btn-active-bg:             var(--vt-danger-dark);
+  --bs-btn-active-border-color:   var(--vt-danger-dark);
+  --bs-btn-active-color:          #fff;
+  --bs-btn-disabled-color:        var(--vt-muted);
+  --bs-btn-disabled-bg:           transparent;
+  --bs-btn-disabled-border-color: var(--vt-line);
+  --bs-btn-disabled-opacity:      1;
+}
+
+/* ----------------------------------------------------------------
+   Tombol sekunder — menyesuaikan abu-abu bawaan Bootstrap ke palet
+   kehijauan dingin Vitalis.
+   ---------------------------------------------------------------- */
+.btn-secondary {
+  --bs-btn-bg:                    var(--vt-line);
+  --bs-btn-border-color:          var(--vt-line);
+  --bs-btn-color:                 var(--vt-ink);
+  --bs-btn-hover-bg:              var(--vt-line-hover);
+  --bs-btn-hover-border-color:    var(--vt-line-hover);
+  --bs-btn-hover-color:           var(--vt-ink);
+  --bs-btn-active-bg:             var(--vt-line-active);
+  --bs-btn-active-border-color:   var(--vt-line-active);
+  --bs-btn-active-color:          var(--vt-ink);
+  --bs-btn-disabled-color:        var(--vt-muted);
+  --bs-btn-disabled-bg:           var(--vt-line);
+  --bs-btn-disabled-border-color: var(--vt-line);
+  --bs-btn-disabled-opacity:      1;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color:                 var(--vt-ink);
+  --bs-btn-border-color:          var(--vt-field-border);
+  --bs-btn-hover-bg:              var(--vt-mint);
+  --bs-btn-hover-border-color:    var(--vt-primary);
+  --bs-btn-hover-color:           var(--vt-primary-dark);
+  --bs-btn-active-bg:             var(--vt-line);
+  --bs-btn-active-border-color:   var(--vt-primary-dark);
+  --bs-btn-active-color:          var(--vt-ink);
+  --bs-btn-disabled-color:        var(--vt-muted);
+  --bs-btn-disabled-bg:           transparent;
+  --bs-btn-disabled-border-color: var(--vt-line);
+  --bs-btn-disabled-opacity:      1;
+}
+
+/* ----------------------------------------------------------------
+   Pagination — override variabel Bootstrap agar tidak memakai biru default
+   ---------------------------------------------------------------- */
+.pagination {
+  --bs-pagination-color:                 var(--vt-ink);
+  --bs-pagination-bg:                    var(--vt-surface);
+  --bs-pagination-border-color:          var(--vt-line);
+  --bs-pagination-hover-color:           var(--vt-primary-dark);
+  --bs-pagination-hover-bg:              var(--vt-mint);
+  --bs-pagination-hover-border-color:    var(--vt-primary);
+  --bs-pagination-focus-color:           var(--vt-ink);
+  --bs-pagination-focus-bg:              var(--vt-mint);
+  --bs-pagination-focus-box-shadow:      0 0 0 0.2rem var(--bs-focus-ring-color);
+  --bs-pagination-active-color:          #fff;
+  --bs-pagination-active-bg:             var(--vt-primary);
+  --bs-pagination-active-border-color:   var(--vt-primary);
+  --bs-pagination-disabled-color:        var(--vt-muted);
+  --bs-pagination-disabled-bg:           var(--vt-page);
+  --bs-pagination-disabled-border-color: var(--vt-line);
+}
+
+/* ----------------------------------------------------------------
+   Kontrol Form & Checkbox/Radio — border memenuhi rasio non-teks 3:1
+   dan checked/focus memakai warna Vitalis (bukan biru Bootstrap)
+   ---------------------------------------------------------------- */
+.form-control,
+.form-select {
+  border-color: var(--vt-field-border);
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--vt-primary);
+  box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+
+.form-check-input {
+  border-color: var(--vt-field-border);
+}
+.form-check-input:checked {
+  background-color: var(--vt-primary);
+  border-color: var(--vt-primary);
+}
+.form-check-input:focus {
+  border-color: var(--vt-primary);
+  box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+
+/* ----------------------------------------------------------------
+   Alert Bootstrap — memakai token Vitalis agar tidak bocor biru/merah standar
+   ---------------------------------------------------------------- */
+.alert {
+  --bs-alert-border-radius: var(--vt-radius-ctrl);
+}
+
+.alert-info {
+  --bs-alert-color:        var(--vt-ink);
+  --bs-alert-bg:           var(--vt-mint);
+  --bs-alert-border-color: var(--vt-line);
+}
+
+.alert-warning {
+  --bs-alert-color:        var(--vt-chip-menunggu-fg);
+  --bs-alert-bg:           var(--vt-chip-menunggu-bg);
+  --bs-alert-border-color: var(--vt-kunyit);
+}
+
+.alert-danger {
+  --bs-alert-color:        var(--vt-chip-dibatalkan-fg);
+  --bs-alert-bg:           var(--vt-chip-dibatalkan-bg);
+  --bs-alert-border-color: var(--vt-chip-dibatalkan-fg);
+}
+
+/* ----------------------------------------------------------------
+   Tabs & Radio Toggle Chip Bootstrap — target sentuh min 44px + token Vitalis
+   ---------------------------------------------------------------- */
+.nav-tabs {
+  --bs-nav-tabs-border-color:             var(--vt-line);
+  --bs-nav-tabs-link-hover-border-color:  var(--vt-line);
+  --bs-nav-tabs-link-active-color:        var(--vt-ink);
+  --bs-nav-tabs-link-active-bg:           var(--vt-surface);
+  --bs-nav-tabs-link-active-border-color: var(--vt-line) var(--vt-line) var(--vt-surface);
+}
+.nav-tabs .nav-link {
+  color: var(--vt-muted);
+  font-weight: 500;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.nav-tabs .nav-link.active {
+  font-weight: 700;
+}
+
+[role="radiogroup"] .btn-outline-primary {
+  --bs-btn-color:               var(--vt-ink);
+  --bs-btn-bg:                  var(--vt-surface);
+  --bs-btn-border-color:        var(--vt-field-border);
+  --bs-btn-hover-color:         var(--vt-primary-dark);
+  --bs-btn-hover-bg:            var(--vt-mint);
+  --bs-btn-hover-border-color:  var(--vt-primary);
+  --bs-btn-active-color:        #fff;
+  --bs-btn-active-bg:           var(--vt-ink);
+  --bs-btn-active-border-color: var(--vt-ink);
+  --bs-btn-padding-y:           0.5rem;
+  --bs-btn-padding-x:           0.95rem;
+  --bs-btn-font-size:           0.9375rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.btn-check:focus-visible + .btn {
+  outline: 3px solid var(--vt-ink);
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------------
+   Card & Badge Bootstrap — memakai token permukaan dan mint Vitalis
+   ---------------------------------------------------------------- */
+.card {
+  --bs-card-bg:            var(--vt-surface);
+  --bs-card-border-color:  var(--vt-line);
+  --bs-card-border-radius: var(--vt-radius-panel);
+  --bs-card-color:         var(--vt-ink);
+}
+
+.badge {
+  --bs-badge-padding-x:     0.75em;
+  --bs-badge-padding-y:     0.35em;
+  --bs-badge-font-size:     0.8125rem;
+  --bs-badge-font-weight:   500;
+  --bs-badge-color:         var(--vt-primary-dark);
+  --bs-badge-border-radius: var(--vt-radius-chip);
+  background-color: var(--vt-mint);
+}
+
+/* ----------------------------------------------------------------
+   Fokus keyboard global — outline tegas untuk aksesibilitas
+   ---------------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--vt-ink);
+  outline-offset: 2px;
+}

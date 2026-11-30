@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Janji Saya — Vitalis</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/print.css">
+</head>
+<body data-root="../">
+  <a class="visually-hidden-focusable d-block p-2 bg-white text-center" href="#main">Lewati ke konten</a>
+
+  <div id="vt-navbar"></div>
+
+  <main id="main" class="container-xl py-4 py-md-5">
+    <header class="mb-4">
+      <h1 class="mb-2">Janji Saya</h1>
+      <p class="vt-muted vt-prose mb-0">
+        Pantau status janji kunjungan dari perangkat ini atau cari dengan kode janji.
+        Pembaruan antar-tab adalah simulasi satu browser, bukan sinkronisasi antar perangkat.
+      </p>
+    </header>
+
+    <!-- Pengumuman perubahan status antar-tab dan hasil filter untuk pembaca layar -->
+    <div id="js-live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <div id="js-demo-hint" class="alert alert-info alert-dismissible fade show mb-4" role="status" hidden>
+      <div id="js-demo-hint-body" class="small"></div>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup catatan contoh"></button>
+    </div>
+
+    <!-- Dua cara melihat janji dalam Bootstrap Tabs -->
+    <ul class="nav nav-tabs mb-4" id="js-tabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="js-tab-mine" data-bs-toggle="tab" data-bs-target="#js-pane-mine"
+          type="button" role="tab" aria-controls="js-pane-mine" aria-selected="true">
+          Di perangkat ini
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="js-tab-cari" data-bs-toggle="tab" data-bs-target="#js-pane-cari"
+          type="button" role="tab" aria-controls="js-pane-cari" aria-selected="false">
+          Cari dengan kode
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content" id="js-tab-content">
+      <!-- TAB 1: Di perangkat ini -->
+      <section class="tab-pane fade show active" id="js-pane-mine" role="tabpanel" aria-labelledby="js-tab-mine">
+        <div id="js-prune-note" class="alert alert-info mb-3" role="status" hidden></div>
+
+        <div id="js-filter-wrap" class="mb-4" hidden>
+          <p id="js-filter-label" class="form-label mb-2">Filter status</p>
+          <div id="js-status-filter" class="d-flex flex-wrap gap-2" role="radiogroup" aria-labelledby="js-filter-label"></div>
+        </div>
+
+        <div id="js-mine-sections">
+          <div id="js-section-upcoming" class="mb-4" hidden>
+            <h2 class="h4 mb-3">Akan datang</h2>
+            <div class="vt-panel p-0 overflow-hidden">
+              <table class="table table-hover align-middle mb-0 vt-table-stack" aria-label="Janji kunjungan akan datang">
+                <thead>
+                  <tr>
+                    <th scope="col">Kode</th>
+                    <th scope="col">Dokter</th>
+                    <th scope="col">Faskes</th>
+                    <th scope="col" class="vt-col-nowrap">Tanggal &amp; jam</th>
+                    <th scope="col">Status</th>
+                    <th scope="col"><span class="visually-hidden">Aksi</span></th>
+                  </tr>
+                </thead>
+                <tbody id="js-tbody-upcoming"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="js-section-history" hidden>
+            <h2 class="h4 mb-3">Riwayat</h2>
+            <div class="vt-panel p-0 overflow-hidden">
+              <table class="table table-hover align-middle mb-0 vt-table-stack" aria-label="Riwayat janji kunjungan">
+                <thead>
+                  <tr>
+                    <th scope="col">Kode</th>
+                    <th scope="col">Dokter</th>
+                    <th scope="col">Faskes</th>
+                    <th scope="col" class="vt-col-nowrap">Tanggal &amp; jam</th>
+                    <th scope="col">Status</th>
+                    <th scope="col"><span class="visually-hidden">Aksi</span></th>
+                  </tr>
+                </thead>
+                <tbody id="js-tbody-history"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="js-mine-empty" class="vt-panel vt-empty" hidden></div>
+      </section>
+
+      <!-- TAB 2: Cari dengan kode -->
+      <section class="tab-pane fade" id="js-pane-cari" role="tabpanel" aria-labelledby="js-tab-cari">
+        <div class="vt-panel mb-4">
+          <form id="js-cari-form" class="row g-3 align-items-end" novalidate>
+            <div class="col-12 col-md-5">
+              <label for="js-cari-kode" class="form-label">Kode janji</label>
+              <input type="text" id="js-cari-kode" name="kode" class="form-control"
+                placeholder="Contoh: VTL-261130-1137" autocomplete="off" required>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4">
+              <label for="js-cari-nik4" class="form-label">4 digit akhir NIK</label>
+              <input type="text" id="js-cari-nik4" name="nik4" class="form-control"
+                inputmode="numeric" maxlength="4" placeholder="Contoh: 0001" autocomplete="off" required>
+            </div>
+            <div class="col-12 col-sm-6 col-md-3">
+              <button type="submit" class="btn btn-primary w-100" style="min-height:44px">Cari janji</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="js-cari-error" class="alert alert-danger mb-4" role="alert" hidden></div>
+
+        <div id="js-cari-result" hidden>
+          <p id="js-cari-group-label" class="fw-medium mb-2"></p>
+          <div class="vt-panel p-0 overflow-hidden">
+            <table class="table table-hover align-middle mb-0 vt-table-stack" aria-label="Hasil pencarian janji">
+              <thead>
+                <tr>
+                  <th scope="col">Kode</th>
+                  <th scope="col">Dokter</th>
+                  <th scope="col">Faskes</th>
+                  <th scope="col" class="vt-col-nowrap">Tanggal &amp; jam</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span class="visually-hidden">Aksi</span></th>
+                </tr>
+              </thead>
+              <tbody id="js-cari-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="js-cari-empty" class="vt-panel vt-empty"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="vt-footer"></div>
+
+  <!-- MODAL: Lihat Kartu Janji (latar putih modal memperjelas takik tiket) -->
+  <div class="modal fade" id="js-modal-kartu" tabindex="-1" aria-labelledby="js-modal-kartu-label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:var(--vt-radius-panel)">
+        <div class="modal-header border-0 pb-0">
+          <h2 class="modal-title h5" id="js-modal-kartu-label">Kartu Janji kunjungan</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup modal"></button>
+        </div>
+        <div id="js-modal-kartu-body" class="modal-body d-flex justify-content-center"></div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Tutup</button>
+          <button type="button" id="js-modal-print-btn" class="btn btn-primary">
+            <i class="bi bi-printer me-1" aria-hidden="true"></i>Cetak Kartu Janji
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Konfirmasi Batalkan Janji -->
+  <div class="modal fade" id="js-modal-batal" tabindex="-1" aria-labelledby="js-modal-batal-label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:var(--vt-radius-panel)">
+        <div class="modal-header border-0 pb-0">
+          <h2 class="modal-title h5" id="js-modal-batal-label">Batalkan janji kunjungan?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="js-batal-error" class="alert alert-danger mb-3" role="alert" hidden></div>
+          <p id="js-batal-summary" class="mb-3"></p>
+          <label for="js-batal-alasan" class="form-label">Alasan pembatalan (opsional)</label>
+          <textarea id="js-batal-alasan" class="form-control" rows="2" maxlength="160"
+            placeholder="Misalnya: berhalangan hadir atau ingin ganti hari"></textarea>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Kembali</button>
+          <button type="button" id="js-batal-confirm" class="btn btn-primary">Batalkan janji</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/pages/janji-saya.js"></script>
+</body>
+</html>

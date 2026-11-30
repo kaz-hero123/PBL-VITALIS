@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jadwal Dokter — Vitalis</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/print.css">
+</head>
+<body data-root="../">
+  <a class="visually-hidden-focusable d-block p-2 bg-white text-center" href="#main">Lewati ke konten</a>
+
+  <div id="vt-navbar"></div>
+
+  <main id="main" class="container-xl py-4 py-md-5">
+    <header class="mb-4">
+      <h1 class="mb-2">Jadwal Dokter</h1>
+      <p class="vt-muted vt-prose mb-0">
+        Cari jadwal praktik dokter di Puskesmas dan RSUD contoh untuk hari ini hingga 14 hari ke depan.
+      </p>
+    </header>
+
+    <!-- Bar filter jadwal -->
+    <section class="vt-panel mb-4" aria-label="Filter jadwal dokter">
+      <form id="jadwal-filter-form" class="row g-3 align-items-start" novalidate>
+        <div class="col-12 col-md-6 col-lg-3">
+          <label for="filter-faskes" class="form-label">Fasilitas kesehatan</label>
+          <select id="filter-faskes" name="faskes" class="form-select"></select>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <label for="filter-poli" class="form-label">Poli</label>
+          <select id="filter-poli" name="poli" class="form-select"></select>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <label for="filter-tanggal" class="form-label">Tanggal</label>
+          <input type="date" id="filter-tanggal" name="tanggal" class="form-control">
+          <div id="filter-tanggal-error" class="invalid-feedback"></div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <label for="filter-q" class="form-label">Cari dokter</label>
+          <input type="search" id="filter-q" name="q" class="form-control"
+            placeholder="Nama dokter atau spesialis" autocomplete="off">
+        </div>
+      </form>
+    </section>
+
+    <!-- Catatan pergeseran hari otomatis (mis. hari ini Minggu) -->
+    <p id="jadwal-shift-note" class="vt-muted mb-2" hidden></p>
+
+    <!-- Ringkasan jumlah hasil (diumumkan pembaca layar) -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <p id="jadwal-count" class="mb-0 fw-medium vt-tabular-nums" aria-live="polite"></p>
+      <button type="button" id="jadwal-reset-top" class="btn btn-outline-primary btn-sm" hidden>
+        Hapus filter
+      </button>
+    </div>
+
+    <!-- Hasil tabel / keadaan kosong -->
+    <section class="vt-panel p-0 overflow-hidden" aria-label="Daftar jadwal praktik">
+      <table id="jadwal-table" class="table table-hover align-middle mb-0 vt-table-stack">
+        <thead>
+          <tr>
+            <th scope="col">Dokter</th>
+            <th scope="col">Poli</th>
+            <th scope="col">Faskes</th>
+            <th scope="col" class="vt-col-nowrap">Jam praktik</th>
+            <th scope="col" class="vt-col-nowrap">Sisa kuota</th>
+            <th scope="col"><span class="visually-hidden">Aksi</span></th>
+          </tr>
+        </thead>
+        <tbody id="jadwal-tbody"></tbody>
+      </table>
+
+      <div id="jadwal-empty" class="vt-empty" hidden></div>
+    </section>
+
+    <!-- Pagination Bootstrap -->
+    <nav id="jadwal-pagination-nav" class="mt-4" aria-label="Navigasi halaman jadwal" hidden>
+      <ul id="jadwal-pagination" class="pagination justify-content-start mb-0"></ul>
+    </nav>
+  </main>
+
+  <div id="vt-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/pages/jadwal.js"></script>
+</body>
+</html>

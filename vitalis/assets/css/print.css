@@ -1,0 +1,133 @@
+/* ================================================================
+   print.css — Gaya cetak Kartu Janji dan Laporan Pasien
+   Dipakai via VT.printTicket() atau tombol Cetak di halaman Laporan.
+
+   Hanya aktif saat body memiliki class .vt-print-ticket agar Ctrl+P biasa
+   tetap mencetak halaman normal.
+   ================================================================ */
+
+@media print {
+  /* 0. Pastikan body tidak terpotong oleh style="overflow: hidden" dari Bootstrap .modal-open */
+  body.vt-print-ticket {
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* 1. Sembunyikan semua lewat visibility saat mencetak Kartu Janji */
+  body.vt-print-ticket * {
+    visibility: hidden;
+  }
+
+  /* 2. Tampilkan hanya target cetak (tiket) beserta semua anak-cucunya */
+  body.vt-print-ticket .vt-ticket-print-target,
+  body.vt-print-ticket .vt-ticket-print-target * {
+    visibility: visible;
+  }
+
+  /* 3. Posisikan tiket di kiri-atas halaman cetak */
+  body.vt-print-ticket .vt-ticket-print-target {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(100%, 420px);
+  }
+
+  /* 4. Pastikan warna kunyit (kepala & separuh takik) dan chip status tercetak
+     (browser biasanya membuang background-color di print) */
+  body.vt-print-ticket .vt-ticket__head,
+  body.vt-print-ticket .vt-ticket__tear::before,
+  body.vt-print-ticket .vt-chip-status {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 5. Hilangkan bayangan dan tombol aksi — tidak relevan di kertas */
+  body.vt-print-ticket .vt-ticket-wrap {
+    filter: none;
+  }
+  body.vt-print-ticket .vt-ticket {
+    box-shadow: none;
+    border: 1px solid var(--vt-field-border);
+  }
+  body.vt-print-ticket .vt-ticket__actions {
+    display: none;
+  }
+
+  /* 6. Netralkan posisi, transform, dan overflow seluruh wrapper modal agar kartu tercetak di (0, 0) halaman 1 */
+  body.vt-print-ticket .modal,
+  body.vt-print-ticket .modal-dialog,
+  body.vt-print-ticket .modal-content,
+  body.vt-print-ticket .modal-body {
+    position: static;
+    overflow: visible !important;
+    height: auto !important;
+    transform: none !important;
+    transition: none !important;
+    border: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+  }
+  body.vt-print-ticket .modal-header,
+  body.vt-print-ticket .modal-footer,
+  body.vt-print-ticket .modal-backdrop {
+    display: none;
+  }
+
+  /* 7. Sembunyikan navbar, footer, dan <main> yang tidak memuat target tiket (mis. modal janji-saya.html) */
+  body.vt-print-ticket #vt-navbar,
+  body.vt-print-ticket #vt-footer,
+  body.vt-print-ticket main:not(:has(.vt-ticket-print-target)) {
+    display: none;
+  }
+
+  /* 8. Gaya cetak halaman Laporan admin: sembunyikan sidebar, bilah atas, dan filter */
+  body.vt-print-report {
+    background: #fff;
+  }
+  .vt-print-report .vt-admin-sidebar,
+  .vt-print-report .vt-admin-topbar,
+  .vt-print-report [data-action="skip-content"],
+  .vt-print-report .vt-print-hide,
+  .vt-print-report .offcanvas,
+  .vt-print-report .modal,
+  .vt-print-report #vt-toast-container {
+    display: none !important;
+  }
+  .vt-print-report .vt-admin-layout,
+  .vt-print-report .vt-admin-main {
+    display: block;
+    background: #fff;
+    overflow: visible;
+  }
+  .vt-print-report .vt-admin-content {
+    padding: 0;
+  }
+  .vt-print-report .vt-panel {
+    border: 0;
+    box-shadow: none;
+  }
+  .vt-print-report .table-responsive {
+    overflow: visible;
+  }
+  .vt-print-report .vt-table-stack thead {
+    display: table-header-group;
+  }
+  .vt-print-report .vt-table-stack tbody {
+    display: table-row-group;
+  }
+  .vt-print-report .vt-table-stack tr {
+    display: table-row;
+    padding: 0;
+    break-inside: avoid;
+  }
+  .vt-print-report .vt-table-stack td {
+    display: table-cell;
+    width: auto;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--vt-line);
+  }
+  .vt-print-report .vt-table-stack td[data-label]::before {
+    display: none;
+  }
+}
