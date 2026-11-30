@@ -111,11 +111,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (act === 'edit') bukaModalDokter(row);
     else if (act === 'toggle') {
       var resT = window.Store.updateDokter(id, { aktif: !row.aktif });
-      if (resT.ok) { window.AdminShell.notify('Status dokter diperbarui.', 'success'); renderTabelDokter(); }
+      if (resT.ok) { window.AdminShell.notify('Status dokter berhasil diperbarui (simulasi).', 'success'); renderTabelDokter(); }
     } else if (act === 'hapus') {
       if (!window.confirm('Hapus dokter ' + row.nama + '?')) return;
       var resD = window.Store.deleteDokter(id);
-      window.AdminShell.notify(resD.ok ? 'Dokter berhasil dihapus.' : resD.error, resD.ok ? 'success' : 'error');
+      window.AdminShell.notify(resD.ok ? 'Dokter berhasil dihapus (simulasi).' : resD.error, resD.ok ? 'success' : 'error');
       if (resD.ok) renderTabelDokter();
     }
   });
@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var res = dokState.editingId ? window.Store.updateDokter(dokState.editingId, payload) : window.Store.createDokter(payload);
     if (!res.ok) { window.AdminShell.showErrors(this, document.getElementById('dok-form-alert'), res); return; }
     window.bootstrap.Modal.getOrCreateInstance(document.getElementById('adm-modal-dokter')).hide();
-    window.AdminShell.notify(dokState.editingId ? 'Data dokter diperbarui.' : 'Dokter ditambahkan.', 'success');
+    window.AdminShell.notify(dokState.editingId ? 'Data dokter berhasil diperbarui (simulasi).' : 'Dokter berhasil ditambahkan (simulasi).', 'success');
     renderTabelDokter();
   });
 });

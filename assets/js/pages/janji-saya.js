@@ -173,6 +173,6 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!res.ok) { errEl.hidden = false; errEl.textContent = res.error; return; }
     modalBatal.hide();
     sinkronData();
-    window.VT.showToast('Janji berhasil dibatalkan.', 'success');
+    window.VT.showToast('Janji berhasil dibatalkan (simulasi).', 'success');
   });
 });

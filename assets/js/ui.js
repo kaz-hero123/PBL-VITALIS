@@ -42,7 +42,7 @@ function renderNavbar(activePage) {
   el.innerHTML =
     '<nav class="navbar navbar-expand-md vt-navbar" aria-label="Navigasi utama">' +
       '<div class="container-xl">' +
-        '<a class="vt-logo" href="' + vtHref('index.html') + '" aria-label="Vitalis — Beranda">' +
+        '<a class="vt-logo" href="' + vtHref('index.html') + '" aria-label="Vitalis Beranda">' +
           '<span class="vt-logo__mark" aria-hidden="true"></span><span class="vt-logo__name">Vitalis</span>' +
         '</a>' +
         '<button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav-collapse-main" aria-controls="nav-collapse-main" aria-expanded="false" aria-label="Buka menu navigasi">' +
@@ -65,7 +65,7 @@ function renderFooter() {
   el.innerHTML =
     '<footer class="vt-footer"><div class="container-xl"><div class="row g-4">' +
       '<div class="col-12 col-md-4">' +
-        '<a class="vt-logo d-inline-flex mb-2" href="' + vtHref('index.html') + '" aria-label="Vitalis — Beranda">' +
+        '<a class="vt-logo d-inline-flex mb-2" href="' + vtHref('index.html') + '" aria-label="Vitalis Beranda">' +
           '<span class="vt-logo__mark" aria-hidden="true"></span><span class="vt-logo__name" style="color:#fff">Vitalis</span>' +
         '</a>' +
         '<p class="vt-footer__tagline">Sehat Lebih Dekat</p>' +

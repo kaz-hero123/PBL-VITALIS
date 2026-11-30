@@ -79,8 +79,8 @@ function tampilkanLaporan() {
     '</tr>';
   }
 
-  elRingkasan.textContent = 'Total: ' + daftar.length + ' janji — Menunggu: ' + menunggu +
-    ', Terkonfirmasi: ' + terkonfirmasi + ', Selesai: ' + selesai + ', Dibatalkan: ' + dibatalkan;
+  elRingkasan.textContent = 'Total: ' + daftar.length + ' janji (Menunggu: ' + menunggu +
+    ', Terkonfirmasi: ' + terkonfirmasi + ', Selesai: ' + selesai + ', Dibatalkan: ' + dibatalkan + ')';
   elWrap.hidden = daftar.length === 0;
   elEmpty.hidden = daftar.length !== 0;
   elTbody.innerHTML = barisHtml;

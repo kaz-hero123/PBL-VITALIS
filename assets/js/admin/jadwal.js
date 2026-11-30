@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
     else if (act === 'hapus') {
       if (!window.confirm('Hapus jadwal praktik ' + row.dokter.nama + '?')) return;
       var resD = window.Store.deleteJadwal(id);
-      window.AdminShell.notify(resD.ok ? 'Jadwal berhasil dihapus.' : resD.error, resD.ok ? 'success' : 'error');
+      window.AdminShell.notify(resD.ok ? 'Jadwal berhasil dihapus (simulasi).' : resD.error, resD.ok ? 'success' : 'error');
       if (resD.ok) renderTabelJadwal();
     }
   });
@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var res = jadState.editingId ? window.Store.updateJadwal(jadState.editingId, payload) : window.Store.createJadwal(payload);
     if (!res.ok) { window.AdminShell.showErrors(this, document.getElementById('jad-form-alert'), res); return; }
     window.bootstrap.Modal.getOrCreateInstance(document.getElementById('adm-modal-jadwal')).hide();
-    window.AdminShell.notify(jadState.editingId ? 'Jadwal diperbarui.' : 'Jadwal ditambahkan.', 'success');
+    window.AdminShell.notify(jadState.editingId ? 'Jadwal berhasil diperbarui (simulasi).' : 'Jadwal berhasil ditambahkan (simulasi).', 'success');
     renderTabelJadwal();
   });
 });

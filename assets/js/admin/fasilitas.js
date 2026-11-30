@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
     else if (act === 'hapus') {
       if (!window.confirm('Hapus fasilitas ' + row.nama + '?')) return;
       var resD = window.Store.deleteFaskes(id);
-      window.AdminShell.notify(resD.ok ? 'Faskes berhasil dihapus.' : resD.error, resD.ok ? 'success' : 'error');
+      window.AdminShell.notify(resD.ok ? 'Faskes berhasil dihapus (simulasi).' : resD.error, resD.ok ? 'success' : 'error');
       if (resD.ok) renderTabelFasilitas();
     }
   });
@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var res = fasState.editingId ? window.Store.updateFaskes(fasState.editingId, payload) : window.Store.createFaskes(payload);
     if (!res.ok) { window.AdminShell.showErrors(this, document.getElementById('fas-form-alert'), res); return; }
     window.bootstrap.Modal.getOrCreateInstance(document.getElementById('adm-modal-fasilitas')).hide();
-    window.AdminShell.notify(fasState.editingId ? 'Data faskes diperbarui.' : 'Faskes ditambahkan.', 'success');
+    window.AdminShell.notify(fasState.editingId ? 'Data faskes berhasil diperbarui (simulasi).' : 'Faskes berhasil ditambahkan (simulasi).', 'success');
     renderTabelFasilitas();
   });
 });

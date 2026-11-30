@@ -1,6 +1,6 @@
 # Vitalis — Portal Layanan Kesehatan Online (Tugas PBL)
 
-> **Catatan Simulasi / Proyek Belajar:** Website ini adalah prototipe frontend statis yang dibuat untuk keperluan belajar dan **Final Project (PBL)** mata kuliah **Workshop Desain Web**, Politeknik Elektronika Negeri Surabaya (PENS). Seluruh data dokter, fasilitas kesehatan, jadwal praktik, janji kunjungan, serta artikel kesehatan di dalamnya bersifat **simulasi/fiktif** dan hanya disimpan di browser pengguna (`localStorage` & `sessionStorage`) tanpa backend.
+> **Catatan Simulasi / Proyek Belajar:** Website ini adalah prototipe **front-end statis** yang dibuat untuk keperluan belajar dan **Final Project (PBL)** mata kuliah **Workshop Desain Web**, Politeknik Elektronika Negeri Surabaya (PENS). Fokus utamanya pada desain antarmuka (HTML, CSS, Bootstrap) dan alur pengguna; seluruh data contoh (2 faskes, 3 dokter, 6 jadwal, 2 janji demo, dan 3 artikel) bersifat **dummy/simulasi tampilan** tanpa backend maupun penyimpanan database permanen.
 
 ---
 

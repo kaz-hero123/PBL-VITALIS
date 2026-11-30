@@ -83,7 +83,7 @@ function pasangModalAlasan() {
     }
     window.bootstrap.Modal.getOrCreateInstance(document.getElementById('adm-modal-alasan')).hide();
     renderDashboard();
-    window.AdminShell.notify(dashModalState.mode === 'tolak' ? 'Janji ditolak.' : 'Janji dibatalkan.', 'success');
+    window.AdminShell.notify(dashModalState.mode === 'tolak' ? 'Janji berhasil ditolak (simulasi).' : 'Janji berhasil dibatalkan (simulasi).', 'success');
   });
 }
 
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (act === 'konfirmasi' || act === 'selesai') {
       var res = window.Store.setStatusJanji(id, act === 'konfirmasi' ? 'terkonfirmasi' : 'selesai');
-      window.AdminShell.notify(res.ok ? 'Status janji diperbarui.' : res.error, res.ok ? 'success' : 'error');
+      window.AdminShell.notify(res.ok ? 'Status janji berhasil diperbarui (simulasi).' : res.error, res.ok ? 'success' : 'error');
       if (res.ok) renderDashboard();
     } else {
       dashModalState = { id: id, mode: act };

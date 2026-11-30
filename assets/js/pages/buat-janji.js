@@ -54,7 +54,7 @@ function isiDokter() {
   var html = '<option value="">Pilih dokter</option>';
   for (var i = 0; i < dokterList.length; i++) {
     var ada = jadFaskes.some(function (j) { return j.dokterId === dokterList[i].id; });
-    if (ada) html += '<option value="' + esc(dokterList[i].id) + '">' + esc(dokterList[i].nama) + ' — ' + esc(dokterList[i].spesialis) + '</option>';
+    if (ada) html += '<option value="' + esc(dokterList[i].id) + '">' + esc(dokterList[i].nama) + ' (' + esc(dokterList[i].spesialis) + ')</option>';
   }
   el.disabled = false; el.innerHTML = html; el.value = bjState.dokterId;
 }
@@ -96,7 +96,7 @@ function isiTanggal() {
     if (!disabled && !pertama) pertama = e;
     var ket = e.penuh ? ' (Penuh)' : (e.semuaLewat ? ' (Sesi berakhir)' : ' (Sisa ' + e.tersisa + ')');
     html += '<option value="' + esc(e.jadwalId + '|' + e.tanggal) + '"' + (disabled ? ' disabled' : '') + '>' +
-      esc(window.VT.formatTanggal(e.tanggal) + ' — ' + e.mulai + ket) + '</option>';
+      esc(window.VT.formatTanggal(e.tanggal) + ', ' + e.mulai + ket) + '</option>';
   }
   el.disabled = false; el.innerHTML = html;
   el.value = (bjState.jadwalId && bjState.tanggal) ? (bjState.jadwalId + '|' + bjState.tanggal) : '';
@@ -160,7 +160,7 @@ function tampilkanKartu(janji) {
       '<div class="vt-ticket__head"><span class="vt-ticket__label">Kode janji</span><p class="vt-ticket__code">' + esc(janji.kode) + '</p></div>' +
       '<div class="vt-ticket__tear" aria-hidden="true"><div class="vt-ticket__tearline"></div></div>' +
       '<div class="vt-ticket__body">' +
-        '<div class="vt-ticket__row"><span class="vt-ticket__row-label">Dokter</span><span class="vt-ticket__row-val">' + esc(d.dokter.nama + ' — ' + d.dokter.spesialis) + '</span></div>' +
+        '<div class="vt-ticket__row"><span class="vt-ticket__row-label">Dokter</span><span class="vt-ticket__row-val">' + esc(d.dokter.nama + ' (' + d.dokter.spesialis + ')') + '</span></div>' +
         '<div class="vt-ticket__row"><span class="vt-ticket__row-label">Poli</span><span class="vt-ticket__row-val">' + esc(d.poli.nama) + '</span></div>' +
         '<div class="vt-ticket__row"><span class="vt-ticket__row-label">Faskes</span><span class="vt-ticket__row-val">' + esc(d.faskes.nama) + '</span></div>' +
         '<div class="vt-ticket__row"><span class="vt-ticket__row-label">Tanggal</span><span class="vt-ticket__row-val vt-tabular-nums">' + esc(window.VT.formatTanggal(janji.tanggal)) + '</span></div>' +
@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', function () {
     window.Store.mine.add(res.data.kode);
     tampilkanKartu(res.data);
     pindahLangkah(4);
-    window.VT.showToast('Janji berobat berhasil dibuat.', 'success');
+    window.VT.showToast('Janji berobat berhasil dibuat (simulasi).', 'success');
   });
 
   document.getElementById('bj-new-booking').addEventListener('click', function () {

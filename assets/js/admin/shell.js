@@ -22,7 +22,7 @@ function buildSidebarHtml(isOffcanvas) {
   }
   return '<div class="vt-admin-sidebar__header d-flex align-items-center px-3 gap-2">' +
     (isOffcanvas ? '<h2 id="adm-offcanvas-label" class="visually-hidden">Menu navigasi admin</h2>' : '') +
-    '<a class="vt-logo vt-logo--sm" href="' + adminEsc(root + 'index.html') + '" aria-label="Vitalis — Beranda">' +
+    '<a class="vt-logo vt-logo--sm" href="' + adminEsc(root + 'index.html') + '" aria-label="Vitalis Beranda">' +
       '<span class="vt-logo__mark" aria-hidden="true"></span><span class="vt-logo__name">Vitalis</span></a>' +
     (isOffcanvas ? '<button type="button" class="btn-close ms-auto" data-bs-dismiss="offcanvas" aria-label="Tutup menu"></button>' : '') +
   '</div>' +
@@ -70,7 +70,7 @@ function adminRenderShell() {
         window.Store.reset();
         window.bootstrap.Modal.getOrCreateInstance(document.getElementById('adm-modal-reset')).hide();
         if (typeof window.AdminShell.reloadContent === 'function') window.AdminShell.reloadContent();
-        adminNotify('Data demo berhasil direset.', 'success');
+        adminNotify('Data demo berhasil direset (simulasi).', 'success');
       }
     });
     box.dataset.bound = '1';
